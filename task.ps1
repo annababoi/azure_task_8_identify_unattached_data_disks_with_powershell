@@ -4,4 +4,6 @@ $unattachedDisks = $disks | Where-Object {
     $_.DiskState -eq 'Unattached'
 }
 
-$unattachedDisks | ConvertTo-Json -AsArray -Depth 10 | Out-File -Path result.json
+$outputPath = Join-Path -Path $PSScriptRoot -ChildPath 'result.json'
+
+$unattachedDisks | ConvertTo-Json -AsArray -Depth 10 | Out-File -Path $outputPath
